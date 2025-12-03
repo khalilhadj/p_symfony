@@ -1,0 +1,95 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Gestion des Clients{% endblock %}
+
+{% block page_title %}
+    <i class="bi bi-people"></i> Gestion des Clients
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <a href="{{ path('app_client_new') }}" class="btn btn-primary">
+                <i class="bi bi-person-plus"></i> Créer un nouveau Client
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h5 class="mb-0"><i class="bi bi-list-ul"></i> Liste des Clients</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if clients|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Email</th>
+                                        <th>Nom</th>
+                                        <th>Téléphone</th>
+                                        <th>Genre</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for client in clients %}
+                                    <tr>
+                                        <td><strong>#{{ client.id }}</strong></td>
+                                        <td>{{ client.email }}</td>
+                                        <td>{{ client.nom }}</td>
+                                        <td>{{ client.telephone }}</td>
+                                        <td>{{ client.gener }}</td>
+                                        <td>
+                                            <a href="{{ path('app_client_show', {'id': client.id}) }}" class="btn btn-sm btn-info text-white">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a href="{{ path('app_client_edit', {'id': client.id}) }}" class="btn btn-sm btn-warning">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            {{ include('client/_delete_form.html.twig') }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info m-3 mb-0">
+                            <i class="bi bi-info-circle"></i> Aucun client trouvé.
+                            <a href="{{ path('app_client_new') }}" class="alert-link">Créer le premier client</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        border-radius: 10px;
+    }
+
+    .card-header {
+        border: none;
+        padding: 15px 20px;
+        font-weight: 600;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .btn-sm {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+</style>
+{% endblock %}

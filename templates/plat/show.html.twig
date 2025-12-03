@@ -1,0 +1,76 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Détail du Plat{% endblock %}
+
+{% block page_title %}
+    <i class="bi bi-egg-fried"></i> Détail du Plat
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h5 class="mb-0"><i class="bi bi-egg-fried"></i> {{ plat.name }}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3">
+                            {% if plat.image %}
+                                <img src="{{ asset('uploads/plats/' ~ plat.image) }}" alt="{{ plat.name }}" class="img-fluid rounded" style="max-height: 250px; object-fit: cover;">
+                            {% else %}
+                                <div class="d-flex align-items-center justify-content-center border rounded" style="height: 250px;">
+                                    <i class="bi bi-image" style="font-size: 48px; color: #ccc;"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <table class="table table-borderless mb-0">
+                                <tbody>
+                                    <tr>
+                                        <th style="width: 150px;">Nom</th>
+                                        <td><strong>{{ plat.name }}</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Description</th>
+                                        <td>{{ plat.description }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Prix</th>
+                                        <td><strong>{{ plat.prix }} DT</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Catégorie</th>
+                                        <td>{{ plat.categorie }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Disponible</th>
+                                        <td>
+                                            {% if plat.disponible %}
+                                                <span class="badge bg-success">Disponible</span>
+                                            {% else %}
+                                                <span class="badge bg-danger">Indisponible</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <a href="{{ path('app_plat_index') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Retour à la liste
+                        </a>
+                        <a href="{{ path('app_plat_edit', {'id': plat.id}) }}" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Modifier
+                        </a>
+                        {{ include('plat/_delete_form.html.twig') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

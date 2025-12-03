@@ -1,0 +1,193 @@
+{{ form_start(form, {'attr': {'class': 'plat-form', 'novalidate': true}, 'multipart': true}) }}
+    <div class="form-group">
+        {{ form_label(form.name, 'Nom du Plat', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.name, {'attr': {'class': 'form-control', 'placeholder': ''}}) }}
+        {{ form_errors(form.name) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.description, 'Description', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 4, 'placeholder': 'Décrivez votre plat...'}}) }}
+        {{ form_errors(form.description) }}
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                {{ form_label(form.prix, 'Prix (TND)', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.prix, {'attr': {'class': 'form-control', 'placeholder': '0.00', 'step': '0.01'}}) }}
+                {{ form_errors(form.prix) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                {{ form_label(form.categorie, 'Catégorie', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.categorie, {'attr': {'class': 'form-select'}}) }}
+                {{ form_errors(form.categorie) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.image, 'Image du Plat', {'label_attr': {'class': 'form-label'}}) }}
+        <div class="image-drop-zone" id="imageDropZone" role="button" tabindex="0">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <p>Glissez-déposez votre image ici</p>
+            <small>ou cliquez pour sélectionner</small>
+            {{ form_widget(form.image, {'attr': {'class': 'image-input', 'accept': 'image/*', 'style': 'position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;'}}) }}
+        </div>
+        <div id="imagePreview" class="image-preview mt-3" style="display: none;">
+            <img id="previewImg" src="" alt="Aperçu" class="img-fluid rounded" style="max-height: 300px;">
+        </div>
+        {{ form_errors(form.image) }}
+    </div>
+
+    <div class="form-group">
+        <div class="form-check">
+            {{ form_widget(form.disponible, {'attr': {'class': 'form-check-input'}}) }}
+            {{ form_label(form.disponible, 'Disponible', {'label_attr': {'class': 'form-check-label'}}) }}
+        </div>
+        {{ form_errors(form.disponible) }}
+    </div>
+
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">
+            <i class="bi bi-check-circle"></i> Enregistrer le Plat
+        </button>
+    </div>
+{{ form_end(form) }}
+
+<style>
+    .plat-form {
+        max-width: 600px;
+    }
+
+    .image-drop-zone {
+        border: 3px dashed #667eea;
+        border-radius: 10px;
+        padding: 40px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: #f8f9ff;
+    }
+
+    .image-drop-zone:hover {
+        border-color: #764ba2;
+        background-color: #f0f2ff;
+        transform: translateY(-2px);
+    }
+
+    .image-drop-zone.dragover {
+        border-color: #764ba2;
+        background-color: #e8ecff;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+    }
+
+    .image-drop-zone i {
+        font-size: 48px;
+        color: #667eea;
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .image-drop-zone p {
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+
+    .image-drop-zone small {
+        color: #999;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .image-preview {
+        text-align: center;
+    }
+
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .form-check-input:checked {
+        background-color: #667eea;
+        border-color: #667eea;
+    }
+
+    .form-check-label {
+        margin-left: 10px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+</style>
+
+<script>
+    const dropZone = document.getElementById('imageDropZone');
+    // try to find the file input inside the drop zone first (robust if Symfony wraps fields differently)
+    const imageInput = dropZone.querySelector('input[type="file"]') || document.querySelector('.image-input');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+
+    // Click to upload (only if input found)
+    if (imageInput) {
+        // main zone click
+        dropZone.addEventListener('click', () => imageInput.click());
+        // clicks on inner elements (icon, paragraph, small) also open selector
+        const innerClickables = dropZone.querySelectorAll('i, p, small');
+        innerClickables.forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); imageInput.click(); }));
+        // allow keyboard activation (Enter / Space)
+        dropZone.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                imageInput.click();
+            }
+        });
+    } else {
+        // helpful debug for developer if input can't be found
+        console.warn('Image input not found inside drop zone. File selector will not open.');
+    }
+
+    // Drag and drop
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            imageInput.files = files;
+            handleImageSelect();
+        }
+    });
+
+    // File input change
+    if (imageInput) {
+        imageInput.addEventListener('change', handleImageSelect);
+    }
+
+    function handleImageSelect() {
+        const file = imageInput.files[0];
+        if (file && file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+</script>

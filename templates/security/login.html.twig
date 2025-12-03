@@ -1,0 +1,60 @@
+{# Page de connexion CLIENT, avec le même thème que la page d'auth admin (auth.css) #}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Client - Connexion</title>
+        {# même CSS que l'inscription, avec un paramètre de version pour forcer le rechargement #}
+        <link rel="stylesheet" href="/assets/styles/auth.css?v=resto2">
+    </head>
+    <body>
+        <div class="login-container">
+            <div class="login-box">
+                <h2 class="login-title">Client - Connexion</h2>
+
+                {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+                {% if app.user %}
+                    <div class="alert alert-info" role="alert">
+                        Vous êtes connecté en tant que <strong>{{ app.user.email }}</strong>
+                    </div>
+                    <form method="post" action="{{ path('app_logout') }}" style="margin-top: 10px;">
+                        <button class="btn-block btn-primary" type="submit">Déconnexion</button>
+                    </form>
+                {% else %}
+                    <form method="post" class="login-form">
+                        <div class="form-group">
+                            <label for="inputEmail" class="form-label">Email</label>
+                            <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputPassword" class="form-label">Mot de passe</label>
+                            <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        <button type="submit" class="btn-block btn-primary">Connexion</button>
+                    </form>
+
+                    <div class="login-footer">
+                        <p>Pas encore inscrit ?
+                            <a href="{{ path('app_register') }}" class="register-link">Créer un compte</a>
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </body>
+</html>

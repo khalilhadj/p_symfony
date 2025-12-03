@@ -1,0 +1,10 @@
+# Enable stateless CSRF protection for forms and logins/logouts
+framework:
+    # Utilise la protection CSRF « classique » basée sur la session pour tous les formulaires.
+    # On supprime ici la configuration avancée en double-submit (cookie + header) qui
+    # provoquait des erreurs « CSRF validation failed » et rendait le formulaire de plat invalide.
+    form:
+        csrf_protection: true
+
+    # Laisse la configuration CSRF globale par défaut (stateful), sans mode stateless.
+    csrf_protection: ~

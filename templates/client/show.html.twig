@@ -1,0 +1,57 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Détail du Client{% endblock %}
+
+{% block page_title %}
+    <i class="bi bi-person"></i> Détail du Client
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h5 class="mb-0"><i class="bi bi-person"></i> {{ client.nom }}</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless mb-0">
+                        <tbody>
+                            <tr>
+                                <th style="width: 150px;">ID</th>
+                                <td><strong>#{{ client.id }}</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Email</th>
+                                <td>{{ client.email }}</td>
+                            </tr>
+                            <tr>
+                                <th>Nom</th>
+                                <td>{{ client.nom }}</td>
+                            </tr>
+                            <tr>
+                                <th>Téléphone</th>
+                                <td>{{ client.telephone }}</td>
+                            </tr>
+                            <tr>
+                                <th>Genre</th>
+                                <td>{{ client.gener }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <a href="{{ path('app_client_index') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Retour à la liste
+                        </a>
+                        <a href="{{ path('app_client_edit', {'id': client.id}) }}" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Modifier
+                        </a>
+                        {{ include('client/_delete_form.html.twig') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

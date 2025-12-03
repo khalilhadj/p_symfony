@@ -1,0 +1,70 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Accueil - Restaurant{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <h1 class="display-4 mb-4">Bienvenue</h1>
+            <p class="lead mb-5">Système de gestion de restaurant</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <a href="{{ path('app_login') }}" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                    </a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <a href="{{ path('app_register') }}" class="btn btn-success btn-lg w-100">
+                        <i class="bi bi-person-plus"></i> S'inscrire
+                    </a>
+                </div>
+            </div>
+
+            <hr class="my-5">
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <a href="{{ path('app_admin_login') }}" class="btn btn-warning btn-lg w-100">
+                        <i class="bi bi-shield-lock"></i> Admin
+                    </a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <a href="{{ path('app_client_index') }}" class="btn btn-info btn-lg w-100">
+                        <i class="bi bi-people"></i> Clients
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+    
+    .container {
+        background: white;
+        border-radius: 10px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .btn-lg {
+        padding: 15px 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .btn-lg:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}

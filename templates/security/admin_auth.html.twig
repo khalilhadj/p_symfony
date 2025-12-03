@@ -1,0 +1,45 @@
+{# templates/security/admin_auth.html.twig #}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Admin - Login</title>
+        <link rel="stylesheet" href="/assets/styles/auth.css">
+    </head>
+    <body>
+        <div class="login-container">
+            <div class="login-box">
+                <h2 class="login-title">Administration - Connexion</h2>
+
+                {% if error %}
+                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                {% endif %}
+
+                {% if app.session.flashBag.has('success') %}
+                    <div class="alert alert-success" role="alert">
+                        {% for message in app.session.flashBag.get('success') %}
+                            {{ message }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" action="{{ path('app_admin_login') }}" class="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="_username" value="{{ last_username }}" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="_password" required class="form-control" />
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <button class="btn-block btn-primary" type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>
